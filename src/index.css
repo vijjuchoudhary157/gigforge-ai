@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-primary antialiased min-h-screen selection:bg-accent/30;
+  }
+}
+
+@layer components {
+  /* Vercel/Linear style deep inset shadows and sharp 1px borders */
+  .glass-panel {
+    @apply bg-surface/80 backdrop-blur-2xl border border-border rounded-2xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_8px_32px_-8px_rgba(0,0,0,0.5)];
+  }
+  
+  .glass-card {
+    @apply bg-surface/50 backdrop-blur-xl border border-border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.02)] rounded-xl hover:border-border/80 hover:bg-surface/70 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_4px_12px_-4px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 transition-all duration-300;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:text-primary hover:bg-surface-hover transition-colors font-medium text-sm;
+  }
+
+  .nav-item.active {
+    @apply bg-surface-hover text-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.02)];
+  }
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-secondary;
+}
